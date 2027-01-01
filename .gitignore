@@ -1,0 +1,36 @@
+# Python / virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Secrets & local overrides
+.env
+.env.local
+
+# Simulation runs & solver scratch files
+runs/
+*.rst
+*.rth
+*.rdb
+*.db
+*.err
+*.out
+*.log
+*.lock
+*.mechdb.lock
+*.wbpj.bak
+*.mntr
+*.full
+*.emat
+*.esav
+*.osav
+*.dsp
+*.page
+*.stat
+*.abq
+*.tmp

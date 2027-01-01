@@ -1,0 +1,43 @@
+name: parametric_doe_optislang
+description: >-
+  Parametric optimization / DoE workflow using ANSYS 2026 R1 optiSLang,
+  Workbench, and automated DPF-Core V&V screening.
+source_files: []
+physics: static_structural_doe
+solver_target: optislang
+nproc: 4
+
+verification:
+  min_factor_of_safety: 2.0
+  max_reaction_error_pct: 1.0
+  yield_strength_mpa: 250.0
+  require_clean_solver_exit: true
+  require_equilibrium_check: true
+
+stages:
+  - id: baseline_setup
+    title: Verify baseline Mechanical model and parameters
+    domain: structural_thermal
+    mcp_server: ansys-mechanical
+    description: Confirm baseline mesh, named selections, and parameterized thickness/fillet inputs.
+    inputs:
+      material: Structural Steel
+      mesh_size_mm: 2.5
+
+  - id: doe_study
+    title: Configure and run optiSLang sensitivity DoE
+    domain: opt_multiphysics
+    requires_gate: parametric_sweep_launch
+    description: Launch optiSLang MOP sensitivity sweep over bracket wall thickness and fillet radius.
+    inputs:
+      tool: optislang
+      parameters:
+        - wall_thickness_mm
+        - fillet_radius_mm
+
+  - id: vv_screening
+    title: Audit optimal candidate with DPF-Core V&V checks
+    domain: post_vv
+    description: Confirm reaction-force equilibrium, mesh quality, and FoS >= 2.0 on best design point.
+    inputs:
+      rst_file: artifacts/best_candidate.rst

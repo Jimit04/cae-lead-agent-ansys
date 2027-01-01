@@ -1,0 +1,58 @@
+ansys:
+  version: "261"
+  root: "D:\\ANSYS Inc\\v261"
+  license_env: "ANSYSLMD_LICENSE_FILE"
+  default_nproc: 4
+  binaries:
+    mapdl: "ansys/bin/winx64/MAPDL.exe"
+    ansys_exec: "ansys/bin/winx64/ANSYS261.exe"
+    workbench: "Framework/bin/Win64/RunWB2.exe"
+    mechanical: "aisol/bin/winx64/AnsysWBU.exe"
+    spaceclaim: "scdm/SpaceClaim.exe"
+    geometry_service: "GeometryService/Presentation.ApiServerCoreService.exe"
+    dpf_grpc: "dpf/bin/winx64/Ans.Dpf.Grpc.bat"
+    optislang: "optiSLang/optislang.exe"
+    optislang_python: "optiSLang/optislang-python.cmd"
+    acp: "ACP/ACP.exe"
+    acp_grpc: "ACP/acp_grpcserver.exe"
+    system_coupling: "SystemCoupling/bin/systemcoupling.bat"
+
+safety:
+  approval_policy: "gated"  # gated | advisory | autonomous_working_copy
+  working_copy_required: true
+  require_approval_for:
+    - "destructive_geometry_edit"
+    - "project_overwrite"
+    - "solver_launch"
+    - "parametric_sweep_launch"
+    - "system_coupling_launch"
+  forbidden_actions:
+    - "kill_existing_ansys_gui"
+    - "overwrite_source_cad"
+    - "fabricate_solver_results"
+
+verification:
+  min_factor_of_safety: 1.5
+  max_reaction_error_pct: 1.0
+  max_skewness: 0.90
+  min_orthogonal_quality: 0.15
+  require_clean_solver_exit: true
+  require_equilibrium_check: true
+
+domains:
+  geometry:
+    mcp_server: "ansys-geometry"
+    primary_packages: ["ansys.geometry.core", "ansys.geometry.mcp"]
+  structural_thermal:
+    mcp_servers: ["ansys-mechanical", "ansys-mapdl"]
+    primary_packages: ["ansys.mechanical.core", "ansys.mechanical.mcp", "ansys.mapdl.core", "ansys.mapdl.mcp"]
+  post_vv:
+    mcp_server: null
+    primary_packages: ["ansys.dpf.core", "ansys.dpf.post", "pyvista"]
+  opt_multiphysics:
+    mcp_server: null
+    primary_packages:
+      - "ansys.optislang.core"
+      - "ansys.workbench.core"
+      - "ansys.acp.core"
+      - "ansys.systemcoupling.core"

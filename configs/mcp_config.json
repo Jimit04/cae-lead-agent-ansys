@@ -1,0 +1,35 @@
+{
+  "_comment": "Canonical MCP server definitions for ANSYS 2026 R1 PyAnsys MCP servers. Merge into ~/.gemini/config/mcp_config.json or your MCP client config. Note: pyansys-geometry-mcp launches GeometryService on startup unless --connect-to-existing-service is passed.",
+  "mcpServers": {
+    "ansys-mechanical": {
+      "command": "E:/jimit.vyas/scripts/cae-lead-agent-ansys/.venv/Scripts/ansys-mechanical-mcp.exe",
+      "args": ["--transport", "stdio"],
+      "env": {
+        "AWP_ROOT261": "D:\\ANSYS Inc\\v261",
+        "ANSYSLMD_LICENSE_FILE": "1055@hosrws8525325",
+        "FASTMCP_CHECK_FOR_UPDATES": "off",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      }
+    },
+    "ansys-mapdl": {
+      "command": "E:/jimit.vyas/scripts/cae-lead-agent-ansys/.venv/Scripts/ansys-mapdl-mcp.exe",
+      "args": ["--transport", "stdio"],
+      "env": {
+        "AWP_ROOT261": "D:\\ANSYS Inc\\v261",
+        "ANSYSLMD_LICENSE_FILE": "1055@hosrws8525325",
+        "FASTMCP_CHECK_FOR_UPDATES": "off",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      }
+    },
+    "ansys-geometry": {
+      "command": "E:/jimit.vyas/scripts/cae-lead-agent-ansys/.venv/Scripts/pyansys-geometry-mcp.exe",
+      "args": ["--transport", "stdio", "--mode", "core_service"],
+      "env": {
+        "AWP_ROOT261": "D:\\ANSYS Inc\\v261",
+        "ANSYSLMD_LICENSE_FILE": "1055@hosrws8525325",
+        "FASTMCP_CHECK_FOR_UPDATES": "off",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      }
+    }
+  }
+}

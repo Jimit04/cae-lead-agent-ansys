@@ -1,0 +1,60 @@
+name: static_structural_bracket
+description: >-
+  End-to-end ANSYS 2026 R1 static structural workflow: geometry prep & named
+  selections, Mechanical FEA setup & gated solve, and DPF-Core V&V audit.
+source_files: []
+physics: static_structural
+solver_target: mechanical
+nproc: 4
+
+verification:
+  min_factor_of_safety: 1.5
+  max_reaction_error_pct: 1.0
+  max_skewness: 0.90
+  min_orthogonal_quality: 0.15
+  yield_strength_mpa: 250.0
+  require_clean_solver_exit: true
+  require_equilibrium_check: true
+
+stages:
+  - id: geom_prep
+    title: Clean geometry and create Named Selections
+    domain: geometry
+    mcp_server: ansys-geometry
+    requires_gate: destructive_geometry_edit
+    description: Inspect CAD working copy, repair small gaps/edges, and tag FixedSupport & LoadFace.
+    inputs:
+      cad_file: inputs/bracket.stp
+      named_selections:
+        - FixedSupport
+        - LoadFace
+    expected_outputs:
+      - bracket_prepped.pmdb
+
+  - id: fea_setup
+    title: Configure Mechanical mesh, material, and BCs
+    domain: structural_thermal
+    mcp_server: ansys-mechanical
+    description: Apply Structural Steel, 2 mm mesh, fixed support, and 2500 N load on Named Selections.
+    inputs:
+      material: Structural Steel
+      mesh_size_mm: 2.0
+      applied_force_n: 2500.0
+
+  - id: fea_solve
+    title: Execute Mechanical static structural solve
+    domain: structural_thermal
+    mcp_server: ansys-mechanical
+    requires_gate: solver_launch
+    description: Gated solve execution inside isolated working copy with log monitoring.
+    inputs:
+      material: Structural Steel
+      mesh_size_mm: 2.0
+      applied_force_n: 2500.0
+
+  - id: post_vv
+    title: Extract DPF results and run V&V equilibrium audit
+    domain: post_vv
+    description: Extract displacement, von Mises stress, and reaction force totals via DPF-Core.
+    inputs:
+      rst_file: artifacts/file.rst
